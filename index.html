@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrição Consciente • Transforme sua saúde com ciência</title>
+    <style>
+        /* ========== RESET E FONTES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0F0F0F; /* Fundo escuro do site original */
+            color: #FFFFFF;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== BOTÕES ========== */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px -5px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px -5px rgba(46, 125, 50, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4CAF50;
+            color: #4CAF50;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #4CAF50;
+            color: #FFFFFF;
+        }
+
+        /* ========== HEADER (fixo, transparente) ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 1;
+        }
+
+        /* ========== SEÇÃO HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 60px;
+            background: radial-gradient(circle at 70% 30%, #1A2A1A, #0F0F0F);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: #4CAF50;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-video {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 40px -15px #00000080;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .hero-video iframe {
+            width: 100%;
+            height: 315px;
+            display: block;
+        }
+
+        /* ========== SEÇÃO PROBLEMA/DORES ========== */
+        .section {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title span {
+            color: #4CAF50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .pain-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 48px 32px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-10px);
+            border-color: #4CAF50;
+        }
+
+        .pain-icon {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+        }
+
+        .pain-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        /* ========== SEÇÃO SOBRE O PROFISSIONAL ========== */
+        .about {
+            background: #1A1A1A;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px #00000080;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+
+        .about-content p {
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+
+        /* ========== CARDS COM EFEITO DE VERSO (FLIP) ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 280px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px -5px #00000080;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flip-card-front {
+            background: #1E2A1E;
+            color: white;
+        }
+
+        .flip-card-front .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .flip-card-front h3 {
+            font-size: 1.5rem;
+        }
+
+        .flip-card-back {
+            background: #2A3A2A;
+            color: white;
+            transform: rotateY(180deg);
+            border-color: #4CAF50;
+        }
+
+        .flip-card-back p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* ========== SEÇÃO DE NÚMEROS (PROVA SOCIAL) ========== */
+        .stats {
+            background: linear-gradient(135deg, #1A2A1A, #0F0F0F);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #4CAF50;
+            line-height: 1;
+        }
+
+        .stat-label {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ========== SEÇÃO PREÇO ========== */
+        .pricing {
+            text-align: center;
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 40px auto 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 40px;
+            padding: 50px 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-small {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.6;
+        }
+
+        .price-big {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #4CAF50;
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        .price-big small {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            opacity: 0.7;
+        }
+
+        .price-description {
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        /* ========== FAQ ========== */
+        .faq-grid {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .faq-question .arrow {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            opacity: 0.7;
+            padding-right: 30px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 16px;
+        }
+
+        /* ========== RODAPÉ ========== */
+        footer {
+            padding: 60px 0 30px;
+            background: #0A0A0A;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* ========== ANIMAÇÕES ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVIDADE ========== */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER FIXO -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Nutrição Consciente</div>
+            <nav class="nav-menu">
+                <a href="#sobre">Sobre</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#preco">Assinar</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="fade-in">
+                <h1 class="hero-title">
+                    <span>Ignorar como seu corpo funciona</span> custa caro
+                </h1>
+                <p class="hero-subtitle">
+                    A saúde que você quer depende de uma única ação: entender como a nutrição pode transformar sua vida.
+                </p>
+                <a href="#preco" class="btn">Quero transformar minha saúde</a>
+            </div>
+            <div class="hero-video fade-in">
+                <!-- Substitua VIDEO_ID pelo ID do seu vídeo do YouTube -->
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Vídeo de apresentação" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PROBLEMA/DORES -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Você já tentou várias vezes, <span>mas agora precisa de ajuda...</span></h2>
+            <p class="section-subtitle fade-in">
+                Você já tentou mudar sua alimentação, criar hábitos saudáveis ou ter mais disposição… mas desistiu no meio do caminho. Isso não acontece porque você é fraco. Acontece porque, sem entender como a nutrição funciona, mudar parece impossível.
+            </p>
+
+            <div class="pain-points">
+                <div class="pain-card fade-in">
+                    <div class="pain-icon">😩</div>
+                    <h3>Falta de energia</h3>
+                    <p>Cansaço constante mesmo dormindo bem? Sua alimentação pode ser a causa.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <div class="pain-icon">🍔</div>
+                    <h3>Compulsão alimentar</h3>
+                    <p>Vontade incontrolável por doces e ultraprocessados? Seu cérebro precisa de reeducação.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <div class="pain-icon">😟</div>
+                    <h3>Inchaço e desconforto</h3>
+                    <p>Problemas digestivos que afetam sua autoestima e bem-estar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE O PROFISSIONAL -->
+    <section id="sobre" class="section about">
+        <div class="container about-grid">
+            <div class="about-image fade-in">
+                <!-- Imagem do nutricionista (placeholder) -->
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1770&auto=format&fit=crop" alt="Nutricionista" loading="lazy">
+            </div>
+            <div class="about-content fade-in">
+                <h2>Por uma nutrição que sai dos consultórios e <span>entra na sua vida</span></h2>
+                <p>Durante muito tempo, a nutrição parecia restrita a dietas prontas e cardápios impossíveis. No <strong>Nutrição Consciente</strong>, esse conhecimento deixa de ser exclusivo: Dra. [Nome], nutricionista com doutorado em Ciências da Saúde, traduz o que há de mais avançado em aulas didáticas e aplicáveis ao seu dia a dia.</p>
+                <p>Você terá acesso a uma assinatura com aulas gravadas e ao vivo, materiais práticos, uma comunidade engajada e um aplicativo que acompanha cada passo da sua evolução.</p>
+                <a href="#preco" class="btn btn-outline" style="margin-top: 20px;">Conheça o método</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CARDS (BENEFÍCIOS COM EFEITO FLIP) -->
+    <section id="beneficios" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in"><span>Explorar novos conhecimentos</span> muda seu cérebro</h2>
+            <p class="section-subtitle fade-in">
+                A neuroplasticidade também se aplica à alimentação. Quanto mais você aprende sobre nutrição, mais seu cérebro se fortalece, criando hábitos duradouros.
+            </p>
+
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="icon">📱</div>
+                            <h3>Aulas offline</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Baixe as aulas para assistir onde e quando quiser, sem depender de internet. Mais de 100 aulas disponíveis na palma da sua mão.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="icon">📺</div>
+                            <h3>Multiplataforma</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Na TV, computador, celular ou tablet. Onde você estiver, o conteúdo está lá. Compatível com Smart TVs, iOS, Android e web.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="icon">📊</div>
+                            <h3>Acompanhamento</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>PDFs, caderno de anotações digital e comunidade exclusiva para alunos. Evolução medida com ferramentas práticas.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="icon">🧠</div>
+                            <h3>Neurociência aplicada</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Entenda como seu cérebro reage aos alimentos e use isso a seu favor. Módulos sobre dopamina, saciedade e comportamento alimentar.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="icon">👥</div>
+                            <h3>Comunidade ativa</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Troque experiências com outras pessoas que buscam uma vida mais saudável. Grupo exclusivo para alunos com moderação de especialistas.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="icon">📅</div>
+                            <h3>Lives semanais</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Tire dúvidas ao vivo com a nutricionista e convidados especiais. Toda quinta-feira, 20h, com replay disponível.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE NÚMEROS (PROVA SOCIAL) -->
+    <section class="section stats">
+        <div class="container">
+            <h2 class="section-title fade-in">Quem tem conhecimento está <span>à frente</span></h2>
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number">+50k</div>
+                    <div class="stat-label">alunos</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">continentes</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">+100</div>
+                    <div class="stat-label">aulas</div>
+                </div>
+            </div>
+            <p class="fade-in" style="max-width: 600px; margin: 40px auto 0;">
+                Nossos alunos provam isso todos os dias: gente comum que começou apenas com vontade de aprender e, hoje, colhe resultados extraordinários.
+            </p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PREÇO -->
+    <section id="preco" class="section pricing">
+        <div class="container">
+            <h2 class="section-title fade-in">Deixe a nutrição <span>mudar a química do seu cérebro</span></h2>
+            <div class="pricing-card fade-in">
+                <div class="price-small">ASSINE POR APENAS</div>
+                <div class="price-big">12x R$ 44,90 <small>/mês</small></div>
+                <div class="price-description">ou R$ 497,00 / ano à vista</div>
+                <p style="margin-bottom: 30px;">Menos que um hambúrguer no fim de semana para ter acesso completo a todo conteúdo, comunidade e atualizações.</p>
+                <a href="#" class="btn">Quero transformar minha vida</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO FAQ -->
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Perguntas <span>frequentes</span></h2>
+            <div class="faq-grid">
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>Quais as formas de pagamento?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cartão de crédito (parcelado), boleto bancário, PIX, Google Pay e PayPal. Para outras opções, entre em contato com nosso suporte.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>A assinatura substitui consulta com nutricionista?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Não. O programa é um complemento educacional baseado em ciência, não substitui acompanhamento profissional individualizado.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>Posso cancelar?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim, você tem 7 dias de garantia para testar e pedir reembolso. Após esse período, pode cancelar a renovação automática.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>O acesso é individual?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim, a assinatura é individual. Para compartilhar, cada pessoa precisa da própria assinatura.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>Quanto tempo tenho de acesso?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>1 ano de acesso completo, com renovação automática (você pode cancelar quando quiser).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px;">Nutrição Consciente</div>
+            <div class="footer-links">
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Suporte</a>
+            </div>
+            <p style="opacity: 0.6;">© 2026 Nutrição Consciente. Todos os direitos reservados.</p>
+            <p style="opacity: 0.4; margin-top: 10px;">contato@nutricaoconsciente.com | (48) 9 9999-9999</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animação de fade-in ao rolar
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = { threshold: 0.2, rootMargin: '0px 0px -50px 0px' };
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, appearOptions);
+        faders.forEach(f => appearOnScroll.observe(f));
+
+        // FAQ expansível
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Fecha todos os outros
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
